@@ -33,6 +33,8 @@ const server = createServer(async (req, res) => {
     const url = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
     const path = url.pathname;
 
+    if (['PUT', 'PATCH', 'DELETE'].includes(req.method)) return googleError(res, 405, 'Solo lectura');
+
     // sites.list
     if (path === '/webmasters/v3/sites') {
       if (req.method !== 'GET') return googleError(res, 405, 'Solo lectura');

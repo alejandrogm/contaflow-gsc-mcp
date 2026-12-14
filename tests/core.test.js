@@ -75,8 +75,15 @@ test('la inspección de URLs refleja el noindex y el canonical', () => {
   assert.equal(v.v2.urlInspection({ site_url: SITE, urls: ['/ayuda/documento-soporte'] }).results[0].indexing_status, 'PASS');
 });
 
+test('las páginas indexadas tienen un rastreo reciente', () => {
+  for (const [url, maxAge] of [[SITE, 4], [`${SITE}contabilidad`, 29]]) {
+    const r = v.v0.urlInspection({ site_url: SITE, urls: [url] }).results[0];
+    assert.ok(r.last_crawl_time.slice(0, 10) >= addDays(T, -maxAge), `${url}: ${r.last_crawl_time}`);
+  }
+});
+
 test('otra propiedad responde error', () => {
-  assert.throws(() => v.v0.performance({ site_url: 'https://otro-sitio.com/' }), /No tienes acceso/);
+  assert.throws(() => v.v0.performance({ site_url: 'https://otro-sitio.com/' }), /Permission denied for https:\/\/otro-sitio\.com\//);
 });
 
 test('la API responde con forma de Google y no deja escribir', async () => {
@@ -96,6 +103,7 @@ test('la API responde con forma de Google y no deja escribir', async () => {
     const mcp = v.v0.performance({ site_url: SITE, dimensions: ['query'], row_limit: 5 });
     assert.deepEqual(body.rows.map(r => r.impressions), mcp.rows.map(r => r.impressions));
     assert.equal((await fetch(`${base}/webmasters/v3/sites/${site}/sitemaps/x`, { method: 'PUT' })).status, 405);
+    for (const method of ['PUT', 'DELETE']) assert.equal((await fetch(`${base}/webmasters/v3/sites/${site}`, { method })).status, 405);
     assert.equal((await fetch(`${base}/webmasters/v3/sites/${encodeURIComponent('https://otro.com/')}/searchAnalytics/query`, { method: 'POST', body: JSON.stringify({ startDate: T, endDate: T }) })).status, 403);
   } finally {
     child.kill();

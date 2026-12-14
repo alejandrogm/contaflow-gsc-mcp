@@ -58,7 +58,7 @@ Actions and fields:
       }
       return { content: [{ type: 'text', text: JSON.stringify(result) }] };
     } catch (e) {
-      return { isError: true, content: [{ type: 'text', text: JSON.stringify({ error: e.message }) }] };
+      return { isError: true, content: [{ type: 'text', text: JSON.stringify({ error: e.message, ...(e.status === 403 && { status: 403 }) }) }] };
     }
   },
 );
