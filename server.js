@@ -5,11 +5,12 @@ import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js'
 import { z } from 'zod';
 import { openDataset } from './lib/db.js';
 import { createGsc } from './lib/core.js';
-import { readVersion } from './lib/args.js';
+import { readVersion, readSiteUrl } from './lib/args.js';
 
 const version = readVersion();
+const siteUrl = readSiteUrl();
 const ds = await openDataset();
-const gsc = createGsc(ds, version);
+const gsc = createGsc(ds, version, { siteUrl });
 
 const server = new McpServer({ name: 'contaflow-gsc-mcp', version: '1.0.0' });
 
@@ -64,4 +65,4 @@ Actions and fields:
 );
 
 await server.connect(new StdioServerTransport());
-console.error(`contaflow-gsc-mcp listo (versión ${version})`);
+console.error(`contaflow-gsc-mcp listo (versión ${version}, propiedad ${gsc.siteUrl})`);

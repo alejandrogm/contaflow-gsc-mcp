@@ -33,6 +33,16 @@ En Windows (PowerShell):
 claude mcp add contaflow-gsc-mcp -- node "$PWD\server.js" --version v0
 ```
 
+## Usar el dominio de tu copia del sitio
+
+Si desplegaste tu propia copia de Contaflow, conéctalo con `--site-url` para que las URLs de Search Console coincidan con las de tu sitio:
+
+```bash
+claude mcp add contaflow-gsc-mcp -- node "$(pwd)/server.js" --version v0 --site-url https://tu-copia-de-contaflow/
+```
+
+Los datos son los mismos; solo cambia el dominio. Sin `--site-url` se usa `https://contaflow.ranki.workers.dev/`. La API local recibe la misma opción. Cuando cambies de versión, vuelve a incluirla.
+
 ## Versiones
 
 El curso usa tres momentos de Contaflow. La tarjeta de cada clase dice cuál usar.
@@ -63,7 +73,7 @@ Una sola herramienta, `search_console`, con las mismas acciones que `ranki_searc
 | `sitemaps` | Sitemaps y URLs enviadas e indexadas |
 | `url_inspection` | Estado de indexación de una lista de URLs |
 
-La propiedad es `https://contaflow.ranki.workers.dev/`.
+La propiedad es `https://contaflow.ranki.workers.dev/`, o la URL que pases en `--site-url`.
 
 ## API para n8n y OpenBot
 

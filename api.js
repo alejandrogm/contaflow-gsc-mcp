@@ -3,11 +3,12 @@
 import { createServer } from 'node:http';
 import { openDataset } from './lib/db.js';
 import { createGsc, GscError } from './lib/core.js';
-import { readVersion } from './lib/args.js';
+import { readVersion, readSiteUrl } from './lib/args.js';
 
 const version = readVersion();
+const siteUrl = readSiteUrl();
 const ds = await openDataset();
-const gsc = createGsc(ds, version);
+const gsc = createGsc(ds, version, { siteUrl });
 const PORT = Number(process.env.PORT || 8787);
 const HOST = process.env.HOST || '127.0.0.1';
 
@@ -38,7 +39,7 @@ const server = createServer(async (req, res) => {
     // sites.list
     if (path === '/webmasters/v3/sites') {
       if (req.method !== 'GET') return googleError(res, 405, 'Solo lectura');
-      return send(res, 200, { siteEntry: [{ siteUrl: ds.siteUrl, permissionLevel: 'siteRestrictedUser' }] });
+      return send(res, 200, { siteEntry: [{ siteUrl: gsc.siteUrl, permissionLevel: 'siteRestrictedUser' }] });
     }
 
     // searchanalytics.query

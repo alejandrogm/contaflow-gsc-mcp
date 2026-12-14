@@ -86,6 +86,62 @@ test('otra propiedad responde error', () => {
   assert.throws(() => v.v0.performance({ site_url: 'https://otro-sitio.com/' }), /Permission denied for https:\/\/otro-sitio\.com\//);
 });
 
+test('con --site-url todas las URLs salen con el dominio del alumno', () => {
+  const MINE = 'https://mi-copia.alumno.workers.dev/';
+  for (const version of ['v0', 'v2']) {
+    const g = createGsc(ds, version, { siteUrl: MINE });
+    const perf = g.performance({ site_url: MINE, dimensions: ['page'], row_limit: 1000 });
+    const out = [
+      g.properties(), perf, g.sitemaps({ site_url: MINE }),
+      g.urlInspection({ site_url: MINE, urls: [MINE, '/contabilidad', `${MINE}nomina-electronica`] }),
+    ];
+    assert.ok(!JSON.stringify(out).includes('contaflow.ranki.workers.dev'), version);
+
+    const def = v[version].performance({ site_url: SITE, dimensions: ['page'], row_limit: 1000 });
+    assert.deepEqual(perf.rows.map(r => [r.keys[0].replace(MINE, SITE), r.impressions]), def.rows.map(r => [r.keys[0], r.impressions]));
+
+    const one = g.performance({ site_url: MINE, dimensions: ['page'], page_contains: `${MINE}contabilidad` });
+    assert.ok(one.rows.length > 0 && one.rows.every(r => r.keys[0].startsWith(`${MINE}contabilidad`)));
+    assert.equal(g.sitemaps({ site_url: MINE, sitemap_url: `${MINE}sitemap.xml` }).sitemaps.length, 1);
+    assert.throws(() => g.performance({ site_url: SITE }), /Permission denied/);
+    assert.deepEqual(g.urlInspection({ site_url: MINE, urls: [`${SITE}contabilidad`] }).invalid_urls, [`${SITE}contabilidad`]);
+  }
+  const c2 = createGsc(ds, 'v2', { siteUrl: MINE }).urlInspection({ site_url: MINE, urls: [`${MINE}contabilidad`] }).results[0];
+  assert.match(c2.coverage_state, /different canonical/);
+  assert.equal(c2.google_canonical, MINE);
+});
+
+test('el MCP y la API reciben --site-url', async () => {
+  const MINE = 'https://mi-copia.alumno.workers.dev/';
+  const flags = ['--version', 'v0', '--site-url', MINE.slice(0, -1)];
+  const { Client } = await import('@modelcontextprotocol/sdk/client/index.js');
+  const { StdioClientTransport } = await import('@modelcontextprotocol/sdk/client/stdio.js');
+  const client = new Client({ name: 'test', version: '1.0.0' });
+  await client.connect(new StdioClientTransport({ command: process.execPath, args: [join(ROOT, 'server.js'), ...flags], env: { ...process.env } }));
+  try {
+    const r = await client.callTool({ name: 'search_console', arguments: { action: 'properties' } });
+    assert.equal(JSON.parse(r.content[0].text).properties[0].site_url, MINE);
+  } finally {
+    await client.close();
+  }
+
+  const port = 19787 + Math.floor(Math.random() * 1000);
+  const child = spawn(process.execPath, [join(ROOT, 'api.js'), ...flags], { env: { ...process.env, PORT: String(port) } });
+  try {
+    await new Promise((ok, ko) => { child.stdout.on('data', d => String(d).includes('localhost') && ok()); child.on('exit', ko); });
+    const base = `http://127.0.0.1:${port}/webmasters/v3/sites`;
+    assert.equal((await (await fetch(base)).json()).siteEntry[0].siteUrl, MINE);
+    const q = await fetch(`${base}/${encodeURIComponent(MINE)}/searchAnalytics/query`, {
+      method: 'POST', body: JSON.stringify({ startDate: addDays(T, -27), endDate: T, dimensions: ['page'], rowLimit: 3 }),
+    });
+    assert.ok((await q.json()).rows.every(row => row.keys[0].startsWith(MINE)));
+    const sm = await (await fetch(`${base}/${encodeURIComponent(MINE)}/sitemaps`)).json();
+    assert.equal(sm.sitemap[0].path, `${MINE}sitemap.xml`);
+  } finally {
+    child.kill();
+  }
+});
+
 test('la API responde con forma de Google y no deja escribir', async () => {
   const port = 18787 + Math.floor(Math.random() * 1000);
   const child = spawn(process.execPath, [join(ROOT, 'api.js'), '--version', 'v0'], { env: { ...process.env, PORT: String(port) } });
