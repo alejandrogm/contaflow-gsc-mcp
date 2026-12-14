@@ -1,0 +1,120 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { spawn } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import { dirname, join } from 'node:path';
+
+process.env.CONTAFLOW_TODAY = '2027-06-15';
+const { openDataset } = await import('../lib/db.js');
+const { createGsc } = await import('../lib/core.js');
+const { addDays } = await import('../lib/time.js');
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const fixture = JSON.parse(readFileSync(join(ROOT, 'tests', 'fixture.json'), 'utf8'));
+const ds = await openDataset();
+const T = process.env.CONTAFLOW_TODAY;
+const SITE = ds.siteUrl;
+const v = { v0: createGsc(ds, 'v0'), v1: createGsc(ds, 'v1'), v2: createGsc(ds, 'v2') };
+
+test('los números coinciden con la réplica en Python del generador', () => {
+  for (const [version, [a, b]] of Object.entries(fixture.windows)) {
+    for (const dims of [['query', 'page'], ['page']]) {
+      const res = v[version].performance({ site_url: SITE, start_date: addDays(T, -a), end_date: addDays(T, -b), dimensions: dims, row_limit: 100000, order_by: 'impressions' });
+      const byKey = new Map(res.rows.map(r => [JSON.stringify(r.keys), r]));
+      for (const exp of fixture.expected[`${version}_${dims.join('_')}`]) {
+        const got = byKey.get(JSON.stringify(exp.keys));
+        assert.ok(got, `falta ${exp.keys}`);
+        assert.equal(got.impressions, exp.impressions, `impresiones de ${exp.keys}`);
+        assert.equal(got.clicks, exp.clicks, `clics de ${exp.keys}`);
+        assert.ok(Math.abs(got.position - exp.position) < 0.01, `posición de ${exp.keys}`);
+      }
+    }
+  }
+});
+
+test('la respuesta de performance tiene la forma de ranki_search_console', () => {
+  const res = v.v0.performance({ site_url: SITE, dimensions: ['query', 'page'], row_limit: 3, compare_previous: true });
+  for (const k of ['site_url', 'start_date', 'end_date', 'dimensions', 'search_type', 'row_limit', 'order_by', 'order', 'min_impressions', 'rows', 'meta', 'previous_period']) assert.ok(k in res, k);
+  assert.equal(res.end_date, T);
+  assert.equal(res.start_date, addDays(T, -27));
+  assert.equal(res.rows.length, 3);
+  for (const k of ['keys', 'clicks', 'impressions', 'ctr', 'position']) assert.ok(k in res.rows[0], k);
+  assert.deepEqual(Object.keys(res.meta.sorted_by), ['order_by', 'order']);
+});
+
+test('la suma por consulta es menor que el total de las páginas', () => {
+  const q = v.v0.performance({ site_url: SITE, dimensions: ['query', 'page'], row_limit: 100000 });
+  const p = v.v0.performance({ site_url: SITE, dimensions: ['page'], row_limit: 100000 });
+  const sq = q.rows.reduce((s, r) => s + r.impressions, 0);
+  const sp = p.rows.reduce((s, r) => s + r.impressions, 0);
+  assert.ok(sq < sp, `${sq} < ${sp}`);
+});
+
+test('hoy y ayer no tienen datos', () => {
+  const res = v.v0.performance({ site_url: SITE, dimensions: ['date'], start_date: addDays(T, -5), end_date: T, row_limit: 100 });
+  const dates = res.rows.map(r => r.keys[0]).sort();
+  assert.equal(dates.at(-1), addDays(T, -2));
+});
+
+test('los años de las consultas son los del año actual', () => {
+  const res = v.v0.performance({ site_url: SITE, dimensions: ['query'], query_contains: 'calendario tributario', row_limit: 50 });
+  assert.ok(res.rows.some(r => r.keys[0].includes('2027')));
+  assert.ok(!res.rows.some(r => r.keys[0].includes('{')));
+});
+
+test('la inspección de URLs refleja el noindex y el canonical', () => {
+  const nom = `${SITE}nomina-electronica`, con = `${SITE}contabilidad`;
+  assert.match(v.v0.urlInspection({ site_url: SITE, urls: [nom] }).results[0].coverage_state, /noindex/);
+  assert.equal(v.v1.urlInspection({ site_url: SITE, urls: [nom] }).results[0].indexing_status, 'PASS');
+  assert.equal(v.v1.urlInspection({ site_url: SITE, urls: [con] }).results[0].indexing_status, 'PASS');
+  const c2 = v.v2.urlInspection({ site_url: SITE, urls: [con] }).results[0];
+  assert.match(c2.coverage_state, /different canonical/);
+  assert.equal(c2.google_canonical, SITE);
+  assert.equal(v.v0.urlInspection({ site_url: SITE, urls: ['/ayuda/documento-soporte'] }).results[0].coverage_state, 'URL is unknown to Google');
+  assert.equal(v.v2.urlInspection({ site_url: SITE, urls: ['/ayuda/documento-soporte'] }).results[0].indexing_status, 'PASS');
+});
+
+test('otra propiedad responde error', () => {
+  assert.throws(() => v.v0.performance({ site_url: 'https://otro-sitio.com/' }), /No tienes acceso/);
+});
+
+test('la API responde con forma de Google y no deja escribir', async () => {
+  const port = 18787 + Math.floor(Math.random() * 1000);
+  const child = spawn(process.execPath, [join(ROOT, 'api.js'), '--version', 'v0'], { env: { ...process.env, PORT: String(port) } });
+  try {
+    await new Promise((ok, ko) => { child.stdout.on('data', d => String(d).includes('localhost') && ok()); child.on('exit', ko); });
+    const base = `http://127.0.0.1:${port}`;
+    const site = encodeURIComponent(SITE);
+    const q = await fetch(`${base}/webmasters/v3/sites/${site}/searchAnalytics/query`, {
+      method: 'POST', body: JSON.stringify({ startDate: addDays(T, -27), endDate: T, dimensions: ['query'], rowLimit: 5 }),
+    });
+    assert.equal(q.status, 200);
+    const body = await q.json();
+    assert.equal(body.rows.length, 5);
+    assert.equal(body.responseAggregationType, 'byProperty');
+    const mcp = v.v0.performance({ site_url: SITE, dimensions: ['query'], row_limit: 5 });
+    assert.deepEqual(body.rows.map(r => r.impressions), mcp.rows.map(r => r.impressions));
+    assert.equal((await fetch(`${base}/webmasters/v3/sites/${site}/sitemaps/x`, { method: 'PUT' })).status, 405);
+    assert.equal((await fetch(`${base}/webmasters/v3/sites/${encodeURIComponent('https://otro.com/')}/searchAnalytics/query`, { method: 'POST', body: JSON.stringify({ startDate: T, endDate: T }) })).status, 403);
+  } finally {
+    child.kill();
+  }
+});
+
+test('el MCP responde por stdio', async () => {
+  const { Client } = await import('@modelcontextprotocol/sdk/client/index.js');
+  const { StdioClientTransport } = await import('@modelcontextprotocol/sdk/client/stdio.js');
+  const client = new Client({ name: 'test', version: '1.0.0' });
+  await client.connect(new StdioClientTransport({ command: process.execPath, args: [join(ROOT, 'server.js'), '--version', 'v0'], env: { ...process.env } }));
+  try {
+    const tools = await client.listTools();
+    assert.equal(tools.tools[0].name, 'search_console');
+    const r = await client.callTool({ name: 'search_console', arguments: { action: 'properties' } });
+    assert.equal(JSON.parse(r.content[0].text).properties[0].site_url, SITE);
+    const p = await client.callTool({ name: 'search_console', arguments: { action: 'performance', site_url: SITE, dimensions: ['query'], row_limit: 2 } });
+    assert.equal(JSON.parse(p.content[0].text).rows.length, 2);
+  } finally {
+    await client.close();
+  }
+});

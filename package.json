@@ -1,0 +1,23 @@
+{
+  "name": "contaflow-gsc-mcp",
+  "version": "1.0.0",
+  "description": "MCP de solo lectura con el dataset sintético de Search Console de Contaflow (Curso de IA para SEO)",
+  "type": "module",
+  "main": "server.js",
+  "bin": {
+    "contaflow-gsc-mcp": "server.js"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "api": "node api.js",
+    "test": "node --test tests/core.test.js"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^3.25.76"
+  },
+  "license": "MIT"
+}

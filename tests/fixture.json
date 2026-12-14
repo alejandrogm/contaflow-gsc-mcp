@@ -1,0 +1,453 @@
+{
+ "today": "2027-06-15",
+ "windows": {
+  "v0": [
+   30,
+   0
+  ],
+  "v2": [
+   14,
+   0
+  ]
+ },
+ "expected": {
+  "v0_query_page": [
+   {
+    "keys": [
+     "buzon imss",
+     "https://contaflow.ranki.workers.dev/blog/facturacion-electronica-mexico"
+    ],
+    "clicks": 32,
+    "impressions": 15211,
+    "position": 19.1216
+   },
+   {
+    "keys": [
+     "declaracion de renta personas naturales 2027",
+     "https://contaflow.ranki.workers.dev/blog/declaracion-de-renta-personas-juridicas"
+    ],
+    "clicks": 50,
+    "impressions": 7022,
+    "position": 9.4617
+   },
+   {
+    "keys": [
+     "calendario tributario 2027",
+     "https://contaflow.ranki.workers.dev/blog/calendario-tributario-2024"
+    ],
+    "clicks": 12,
+    "impressions": 5836,
+    "position": 21.5659
+   },
+   {
+    "keys": [
+     "constancia de situación fiscal",
+     "https://contaflow.ranki.workers.dev/blog/facturacion-electronica-mexico"
+    ],
+    "clicks": 3,
+    "impressions": 5388,
+    "position": 46.0598
+   },
+   {
+    "keys": [
+     "calendario tributario 2027 persona natural",
+     "https://contaflow.ranki.workers.dev/blog/calendario-tributario-2024"
+    ],
+    "clicks": 152,
+    "impressions": 5354,
+    "position": 7.5724
+   },
+   {
+    "keys": [
+     "rut",
+     "https://contaflow.ranki.workers.dev/blog/que-es-el-rut"
+    ],
+    "clicks": 8,
+    "impressions": 4015,
+    "position": 34.6918
+   },
+   {
+    "keys": [
+     "tabla de retencion en la fuente 2027",
+     "https://contaflow.ranki.workers.dev/blog/retencion-en-la-fuente"
+    ],
+    "clicks": 95,
+    "impressions": 3459,
+    "position": 7.5489
+   },
+   {
+    "keys": [
+     "reforma tributaria 2027",
+     "https://contaflow.ranki.workers.dev/blog/calendario-tributario-2024"
+    ],
+    "clicks": 47,
+    "impressions": 3314,
+    "position": 6.5303
+   },
+   {
+    "keys": [
+     "plan unico de cuentas",
+     "https://contaflow.ranki.workers.dev/blog/que-es-la-contabilidad"
+    ],
+    "clicks": 7,
+    "impressions": 3276,
+    "position": 24.6027
+   },
+   {
+    "keys": [
+     "cfdi",
+     "https://contaflow.ranki.workers.dev/blog/que-es-el-cfdi"
+    ],
+    "clicks": 7,
+    "impressions": 3244,
+    "position": 28.9907
+   },
+   {
+    "keys": [
+     "calendario tributario dian",
+     "https://contaflow.ranki.workers.dev/blog/calendario-tributario-2024"
+    ],
+    "clicks": 108,
+    "impressions": 2913,
+    "position": 6.1268
+   },
+   {
+    "keys": [
+     "puc",
+     "https://contaflow.ranki.workers.dev/blog/que-es-la-contabilidad"
+    ],
+    "clicks": 7,
+    "impressions": 2906,
+    "position": 29.583
+   },
+   {
+    "keys": [
+     "devolución del iva consultar cédula",
+     "https://contaflow.ranki.workers.dev/blog/que-es-el-iva"
+    ],
+    "clicks": 4,
+    "impressions": 2611,
+    "position": 25.6146
+   },
+   {
+    "keys": [
+     "salario mínimo 2026",
+     "https://contaflow.ranki.workers.dev/blog/como-liquidar-la-nomina"
+    ],
+    "clicks": 5,
+    "impressions": 2532,
+    "position": 24.4526
+   },
+   {
+    "keys": [
+     "siigo nube iniciar sesion",
+     "https://contaflow.ranki.workers.dev/"
+    ],
+    "clicks": 1,
+    "impressions": 2499,
+    "position": 16.6433
+   }
+  ],
+  "v0_page": [
+   {
+    "keys": [
+     "https://contaflow.ranki.workers.dev/blog/facturacion-electronica-mexico"
+    ],
+    "clicks": 51,
+    "impressions": 31631,
+    "position": 32.182
+   },
+   {
+    "keys": [
+     "https://contaflow.ranki.workers.dev/blog/calendario-tributario-2024"
+    ],
+    "clicks": 398,
+    "impressions": 25893,
+    "position": 14.7101
+   },
+   {
+    "keys": [
+     "https://contaflow.ranki.workers.dev/blog/que-es-el-iva"
+    ],
+    "clicks": 26,
+    "impressions": 15953,
+    "position": 34.4975
+   },
+   {
+    "keys": [
+     "https://contaflow.ranki.workers.dev/blog/declaracion-de-renta-personas-juridicas"
+    ],
+    "clicks": 75,
+    "impressions": 15804,
+    "position": 21.8048
+   },
+   {
+    "keys": [
+     "https://contaflow.ranki.workers.dev/blog/como-liquidar-la-nomina"
+    ],
+    "clicks": 28,
+    "impressions": 15199,
+    "position": 32.3107
+   },
+   {
+    "keys": [
+     "https://contaflow.ranki.workers.dev/blog/que-es-el-rut"
+    ],
+    "clicks": 22,
+    "impressions": 13567,
+    "position": 38.8019
+   },
+   {
+    "keys": [
+     "https://contaflow.ranki.workers.dev/blog/que-es-la-contabilidad"
+    ],
+    "clicks": 15,
+    "impressions": 10516,
+    "position": 31.8133
+   },
+   {
+    "keys": [
+     "https://contaflow.ranki.workers.dev/blog/facturacion-electronica-como-funciona"
+    ],
+    "clicks": 40,
+    "impressions": 9209,
+    "position": 27.957
+   },
+   {
+    "keys": [
+     "https://contaflow.ranki.workers.dev/blog/retencion-en-la-fuente"
+    ],
+    "clicks": 185,
+    "impressions": 8650,
+    "position": 13.3483
+   },
+   {
+    "keys": [
+     "https://contaflow.ranki.workers.dev/blog/que-es-el-cfdi"
+    ],
+    "clicks": 10,
+    "impressions": 5548,
+    "position": 29.3225
+   }
+  ],
+  "v2_query_page": [
+   {
+    "keys": [
+     "factura",
+     "https://contaflow.ranki.workers.dev/blog/que-es-la-facturacion-electronica"
+    ],
+    "clicks": 291,
+    "impressions": 10140,
+    "position": 7.5059
+   },
+   {
+    "keys": [
+     "buzon imss",
+     "https://contaflow.ranki.workers.dev/blog/facturacion-electronica-mexico"
+    ],
+    "clicks": 15,
+    "impressions": 6575,
+    "position": 19.1024
+   },
+   {
+    "keys": [
+     "dian facturacion electronica",
+     "https://contaflow.ranki.workers.dev/blog/que-es-la-facturacion-electronica"
+    ],
+    "clicks": 76,
+    "impressions": 3556,
+    "position": 9.4996
+   },
+   {
+    "keys": [
+     "reforma tributaria 2027",
+     "https://contaflow.ranki.workers.dev/blog/calendario-tributario-2024"
+    ],
+    "clicks": 43,
+    "impressions": 2848,
+    "position": 6.1841
+   },
+   {
+    "keys": [
+     "declaracion de renta personas naturales 2027",
+     "https://contaflow.ranki.workers.dev/blog/declaracion-de-renta-personas-juridicas"
+    ],
+    "clicks": 22,
+    "impressions": 2611,
+    "position": 9.4049
+   },
+   {
+    "keys": [
+     "calendario tributario 2027",
+     "https://contaflow.ranki.workers.dev/blog/calendario-tributario-2024"
+    ],
+    "clicks": 5,
+    "impressions": 2495,
+    "position": 21.6726
+   },
+   {
+    "keys": [
+     "constancia de situación fiscal",
+     "https://contaflow.ranki.workers.dev/blog/facturacion-electronica-mexico"
+    ],
+    "clicks": 4,
+    "impressions": 2346,
+    "position": 45.9657
+   },
+   {
+    "keys": [
+     "calendario tributario 2027 persona natural",
+     "https://contaflow.ranki.workers.dev/blog/calendario-tributario-2024"
+    ],
+    "clicks": 247,
+    "impressions": 2283,
+    "position": 3.3976
+   },
+   {
+    "keys": [
+     "rut",
+     "https://contaflow.ranki.workers.dev/blog/que-es-el-rut"
+    ],
+    "clicks": 3,
+    "impressions": 1669,
+    "position": 34.479
+   },
+   {
+    "keys": [
+     "tabla de retencion en la fuente 2027",
+     "https://contaflow.ranki.workers.dev/blog/retencion-en-la-fuente"
+    ],
+    "clicks": 83,
+    "impressions": 1502,
+    "position": 3.3776
+   },
+   {
+    "keys": [
+     "plan unico de cuentas",
+     "https://contaflow.ranki.workers.dev/blog/que-es-la-contabilidad"
+    ],
+    "clicks": 2,
+    "impressions": 1444,
+    "position": 24.6141
+   },
+   {
+    "keys": [
+     "cfdi",
+     "https://contaflow.ranki.workers.dev/blog/que-es-el-cfdi"
+    ],
+    "clicks": 3,
+    "impressions": 1403,
+    "position": 28.8855
+   },
+   {
+    "keys": [
+     "puc",
+     "https://contaflow.ranki.workers.dev/blog/que-es-la-contabilidad"
+    ],
+    "clicks": 2,
+    "impressions": 1293,
+    "position": 29.483
+   },
+   {
+    "keys": [
+     "factura electronica",
+     "https://contaflow.ranki.workers.dev/blog/que-es-la-facturacion-electronica"
+    ],
+    "clicks": 13,
+    "impressions": 1268,
+    "position": 11.611
+   },
+   {
+    "keys": [
+     "salario mínimo 2026",
+     "https://contaflow.ranki.workers.dev/blog/como-liquidar-la-nomina"
+    ],
+    "clicks": 3,
+    "impressions": 1213,
+    "position": 24.3401
+   }
+  ],
+  "v2_page": [
+   {
+    "keys": [
+     "https://contaflow.ranki.workers.dev/blog/que-es-la-facturacion-electronica"
+    ],
+    "clicks": 521,
+    "impressions": 25280,
+    "position": 10.6537
+   },
+   {
+    "keys": [
+     "https://contaflow.ranki.workers.dev/blog/facturacion-electronica-mexico"
+    ],
+    "clicks": 19,
+    "impressions": 13723,
+    "position": 32.2178
+   },
+   {
+    "keys": [
+     "https://contaflow.ranki.workers.dev/blog/calendario-tributario-2024"
+    ],
+    "clicks": 648,
+    "impressions": 13248,
+    "position": 12.1352
+   },
+   {
+    "keys": [
+     "https://contaflow.ranki.workers.dev/blog/que-es-el-iva"
+    ],
+    "clicks": 16,
+    "impressions": 6945,
+    "position": 34.259
+   },
+   {
+    "keys": [
+     "https://contaflow.ranki.workers.dev/blog/como-liquidar-la-nomina"
+    ],
+    "clicks": 9,
+    "impressions": 6542,
+    "position": 32.3852
+   },
+   {
+    "keys": [
+     "https://contaflow.ranki.workers.dev/blog/declaracion-de-renta-personas-juridicas"
+    ],
+    "clicks": 27,
+    "impressions": 6425,
+    "position": 22.5641
+   },
+   {
+    "keys": [
+     "https://contaflow.ranki.workers.dev/blog/que-es-el-rut"
+    ],
+    "clicks": 13,
+    "impressions": 5858,
+    "position": 38.648
+   },
+   {
+    "keys": [
+     "https://contaflow.ranki.workers.dev/blog/que-es-la-contabilidad"
+    ],
+    "clicks": 6,
+    "impressions": 4638,
+    "position": 31.8143
+   },
+   {
+    "keys": [
+     "https://contaflow.ranki.workers.dev/blog/retencion-en-la-fuente"
+    ],
+    "clicks": 157,
+    "impressions": 3827,
+    "position": 9.6302
+   },
+   {
+    "keys": [
+     "https://contaflow.ranki.workers.dev/blog/que-es-el-cfdi"
+    ],
+    "clicks": 2,
+    "impressions": 2395,
+    "position": 29.2249
+   }
+  ]
+ }
+}
